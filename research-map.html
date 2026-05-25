@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Map Lab</title>
+  <link rel="stylesheet" href="./research-map.css">
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <div class="splash-logo">
+      <div class="splash-ring"></div>
+      知
+    </div>
+    <p class="splash-title">知水</p>
+    <p class="splash-sub">研究方向图谱与技术演进路线</p>
+    <div class="splash-bar">
+      <div class="splash-bar-fill"></div>
+    </div>
+  </div>
+
+  <div class="map-shell">
+    <div class="glow glow-left"></div>
+    <div class="glow glow-right"></div>
+
+    <header class="map-hero">
+      <div class="map-copy">
+        <p class="eyebrow">Research Navigation</p>
+        <h1>知水</h1>
+        <p class="hero-text">
+          输入研究方向关键词，查看该方向内的代表论文图谱与技术演进路线。
+    
+        </p>
+      </div>
+
+      <div class="hero-side">
+        <a class="nav-link-btn" href="./index.html">返回审稿页</a>
+        
+      </div>
+    </header>
+
+    <main class="map-workspace">
+      <section class="search-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Search</p>
+            <h2>研究方向搜索</h2>
+          </div>
+         
+        </div>
+
+        <div class="search-row">
+          <input id="keywordInput" class="search-input" type="text" placeholder="输入研究方向关键词，例如：RAG、多模态大模型、扩散模型">
+          <button id="searchBtn" class="primary-btn">生成图谱</button>
+        </div>
+
+        <div class="quick-row" id="quickTags"></div>
+      </section>
+
+      <section class="graph-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Graph</p>
+            <h2 id="graphTitle">等待搜索</h2>
+          </div>
+          <p id="graphMeta" class="panel-copy">输入关键词后，这里会显示论文关系图。</p>
+        </div>
+
+        <div class="graph-toolbar">
+          <div class="risk-legend" aria-label="风险等级图例">
+            <span><i class="legend-dot risk-low"></i>低风险</span>
+            <span><i class="legend-dot risk-mid"></i>中风险</span>
+            <span><i class="legend-dot risk-high"></i>高风险</span>
+          </div>
+          <div id="graphStats" class="graph-stats">
+            <span>节点 0</span>
+            <span>关系 0</span>
+            <span>高风险 0</span>
+          </div>
+          <button id="labelToggle" class="label-toggle" type="button" aria-pressed="false">显示标题卡片</button>
+          <div id="riskFilters" class="risk-filters" aria-label="风险筛选">
+            <button type="button" class="risk-filter is-active" data-risk="all">全部</button>
+            <button type="button" class="risk-filter" data-risk="low">低</button>
+            <button type="button" class="risk-filter" data-risk="mid">中</button>
+            <button type="button" class="risk-filter" data-risk="high">高</button>
+          </div>
+        </div>
+
+        <div class="graph-layout">
+          <div class="graph-canvas-wrap">
+            <div class="graph-stage" id="graphStage">
+              <svg id="edgeLayer" class="edge-layer" viewBox="0 0 1400 820" preserveAspectRatio="none"></svg>
+              <div id="nodeLayer" class="node-layer"></div>
+            </div>
+          </div>
+
+          <aside class="node-detail-panel" id="nodeDetails" aria-live="polite">
+            <div class="detail-empty">
+              <p class="panel-kicker">Node Detail</p>
+              <h2>选择一个节点</h2>
+              <p>点击图谱中的论文节点，查看风险依据、复现指标、开源状态和关联研究路线。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="summary-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Summary</p>
+            <h2>相关研究方向推荐</h2>
+          </div>
+          <p class="panel-copy">根据当前关键词，汇总相邻方向、推荐度和简要解析。</p>
+        </div>
+
+        <div class="direction-grid" id="directionGrid">
+          <article class="direction-card placeholder-card">
+            <p>搜索后显示推荐方向。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./research-map.js"></script>
+</body>
+</html>
